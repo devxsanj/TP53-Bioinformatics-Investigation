@@ -117,6 +117,7 @@ st.markdown("---")
 tab1, tab2, tab3 = st.tabs(["🧬 3D Structural View", "📊 Clinical Survival Curves", "💊 Targeted Rescuer Drug Match"])
 
 # --- TAB 1: 3D PROTEIN STRUCTURE VIEWER ---
+# --- TAB 1: 3D PROTEIN STRUCTURE VIEWER ---
 with tab1:
     st.subheader("Interactive 3D Protein Structure (PDB: 1TUP)")
     st.write(f"Highlighting mutated position **Residue {resi_pos}** on the p53 DNA-binding domain.")
@@ -136,9 +137,9 @@ with tab1:
     view.setBackgroundColor('black')
     view.zoomTo({'resi': resi_pos})
     
-    # Render 3Dmol directly with native Streamlit HTML engine
+    # Render via components.html to allow 3Dmol JavaScript execution inside an iframe
     html_code = view._make_html()
-    st.html(html_code)
+    components.html(html_code, height=510)
 
 # --- TAB 2: SURVIVAL ANALYSIS ---
 with tab2:
