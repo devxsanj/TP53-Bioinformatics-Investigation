@@ -4,7 +4,6 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import py3Dmol
-from stmol import showmol
 from transformers import AutoTokenizer, EsmForMaskedLM
 from lifelines import KaplanMeierFitter
 from lifelines.statistics import logrank_test
@@ -137,7 +136,9 @@ with tab1:
     view.setBackgroundColor('black')
     view.zoomTo({'resi': resi_pos})
     
-    showmol(view, height=500, width=900)
+    # Render 3Dmol directly with native Streamlit HTML engine
+    html_code = view._make_html()
+    st.html(html_code)
 
 # --- TAB 2: SURVIVAL ANALYSIS ---
 with tab2:
