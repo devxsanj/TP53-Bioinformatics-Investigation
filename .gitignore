@@ -1,0 +1,17 @@
+# Python environment & cache
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Hugging Face & Model cache
+*.bin
+*.safetensors
+*.pt
+*.pth
+.cache/
+
+# Streamlit config
+.streamlit/

@@ -1,0 +1,11 @@
+streamlit
+torch
+transformers
+tokenizers
+py3Dmol
+lifelines
+plotly
+pandas
+numpy<2
+scipy
+scikit-learn
